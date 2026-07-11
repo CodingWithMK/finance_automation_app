@@ -1,0 +1,33 @@
+{
+  "Siniflandirilmamis": [
+  ],
+  "Alisveris": [
+    "NOON.COM",
+    "LULU HYPERMARKET",
+    "AMAZON AE",
+    "Oyuncaklar"
+  ],
+  "Seyahat": [
+    "ETIHAD AIRWAYS",
+    "UBER AE",
+    "Havaist"
+  ],
+  "Yiyecek ve Market Alisverisi": [
+    "Firincilik/Ekmek",
+    "Sut Urunleri/Peynir",
+    "Taze Urunler/Sebze Meyve",
+    "Atistirmaliklar",
+    "Ana Yemekler",
+    "Tatlilar"
+  ],
+  "Icecekler": [
+    "Kahve/Icecekler",
+    "Gazli Icecekler"
+  ],
+  "Kisisel Bakim": [
+    "Guzellik/Bakim"
+  ],
+  "Faturalar ve Hizmetler": [
+    "Telekomunikasyon"
+  ]
+}
