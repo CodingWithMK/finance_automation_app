@@ -6,7 +6,7 @@ import os
 
 st.set_page_config(page_title="Finance Automation App", page_icon="💰", layout="wide")
 
-category_file = "categories.json"
+category_file = "categories_tr.json"
 
 if "categories" not in st.session_state:
     st.session_state.categories = {
@@ -14,7 +14,7 @@ if "categories" not in st.session_state:
     }
 
     if os.path.exists(category_file):
-        with open("categories.json", "r") as f:
+        with open("categories_tr.json", "r") as f:
             st.session_state.categories = json.load(f)
 
 def save_categories():
@@ -41,8 +41,8 @@ def load_transactions(file):
     try:
         df = pd.read_csv(file)
         df.columns = [col.strip() for col in df.columns]
-        df["Amount"] = df["Amount"].str.replace(",", "").astype(float)
-        df["Date"] = pd.to_datetime(df["Date"], format="%d %b %Y")
+        df["Amount"] = df["Amount"].astype(str).str.replace(",", "").astype(float)
+        df["Date"] = pd.to_datetime(df["Date"], format="%d-%m-%Y")
 
         return categorize_transactions(df=df)
 
@@ -88,7 +88,7 @@ def main():
                     st.session_state.debits_df[["Date", "Details", "Amount", "Category"]],
                     column_config={
                         "Date": st.column_config.DateColumn("Date", format="DD/MM/YYYY"),
-                        "Amount": st.column_config.NumberColumn("Amount", format="%.2f AED"),
+                        "Amount": st.column_config.NumberColumn("Amount", format="%.2f TRY"),
                         "Category": st.column_config.SelectboxColumn(
                             "Category",
                             options=list(st.session_state.categories.keys())
@@ -117,7 +117,7 @@ def main():
                 st.dataframe(
                     category_totals,
                     column_config={
-                        "Amount": st.column_config.NumberColumn("Amount", format="%.2f AED")
+                        "Amount": st.column_config.NumberColumn("Amount", format="%.2f TRY")
                     },
                     use_container_width=True,
                     hide_index=True
@@ -135,7 +135,7 @@ def main():
             with tab2:
                 st.subheader("Payments Summary")
                 total_payments = credits_df["Amount"].sum()
-                st.metric("Total Payments", f"{total_payments:,.2f} AED")
+                st.metric("Total Payments", f"{total_payments:,.2f} TRY")
                 st.write(credits_df)
 
 
